@@ -80,6 +80,7 @@ if (loginForm) {
     secret.innerHTML = htmlText;
     secret.hidden = false;
     document.getElementById('login').remove();
+    document.body.classList.remove('locked');
     wireForms(secret);
     window.scrollTo(0, 0);
   }
