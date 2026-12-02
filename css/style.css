@@ -367,3 +367,22 @@ body { font-weight: 300; }
 }
 .consent { display: block; }
 .consent input { margin: 0 0 0 6px; vertical-align: middle; }
+
+/* ---------- sticky header: turns white on scroll, like the original ---------- */
+.site-header { position: fixed; transition: background .3s, box-shadow .3s; }
+.site-header.scrolled { background: #fff; box-shadow: 0 0 10px rgba(0,0,0,.29); }
+.site-header.scrolled .logo img { filter: invert(1); }
+.site-header.scrolled .menu a { color: #000; }
+.site-header.scrolled .menu a:hover, .site-header.scrolled .menu a.active { color: var(--link); }
+.site-header.scrolled .lawyers-link { color: var(--link); }
+.site-header.scrolled .burger span { background: #000; }
+@media (max-width: 900px) {
+  .site-header.scrolled .menu { background: #fff; }
+  .hdr { height: 60px; }
+  .menu { top: 60px; }
+}
+.burger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+html { scroll-padding-top: 80px; }
+@media (max-width: 900px) { .menu { margin: 0; } }

@@ -5,8 +5,15 @@ if (burger && menu) {
   burger.addEventListener('click', () => {
     const open = menu.classList.toggle('open');
     burger.setAttribute('aria-expanded', open);
+    burger.classList.toggle('open', open);
   });
 }
+
+// Header turns white once the page is scrolled
+const siteHeader = document.querySelector('.site-header');
+const onScroll = () => siteHeader.classList.toggle('scrolled', window.scrollY > 10);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 // Lead forms -> Web3Forms (https://web3forms.com)
 const WEB3FORMS_KEY = '06e3d854-861d-4c8f-8d50-f79ee604da7f';
